@@ -1,27 +1,41 @@
 import './App.css';
+import {BrowserRouter as  Router, Routes, Route, Link } from 'react-router-dom';
+import Inventory from './pages/Inventory';
+import RemovedItems from './pages/RemovedItems';
+import RemainingItems from './pages/RemainingItems';
+import InventoryForm from './pages/InventoryForm';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src="Octocat.png" className="App-logo" alt="logo" />
-        <p>
-          GitHub Codespaces <span className="heart">♥️</span> React
-        </p>
-        <p className="small">
-          Edit <code>src/App.jsx</code> and save to reload.
-        </p>
-        <p>
-          <a
-            className="App-link"
-            href="https://reactjs.org"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Learn React
-          </a>
-        </p>
-      </header>
+    <div >
+      <Router>
+        <nav>
+          <ul>
+            <li>
+              <Link to = "/inventory">Inventory</Link>
+            </li>
+            <li>
+              <Link to = "/removedItems">Removed Items</Link>
+            </li>
+             <li>
+              <Link to = "/remainingItems">Remaining Items</Link>
+            </li>
+             <li>
+              <Link to = "/">Add New Items</Link>
+            </li>
+          </ul>
+        </nav>
+
+        <Routes>
+          <Route path = "/inventory" element = {<Inventory/>}/>
+          <Route path = "/removedItems" element = {<RemovedItems/>}/>
+          <Route path = "/remainingItems" element  = {<RemainingItems/>}/>
+          <Route path = "/" element = {<InventoryForm/>}/>
+        </Routes>
+      </Router>
+
+
+      
     </div>
   );
 }
